@@ -13,6 +13,7 @@ either at work or in my free time.
 * [Restarts a Docker container](#restart_container)
 * [Creates a primary partition and a file system on top of it](#makeprimarypart)
 * [Attempts to mount the filesystem of an SCSI-based device given its serial number](#mountSCSI)
+* [Either adds or flushes the Kernel command line options used by GRUB] (fladder)
 
 > [!IMPORTANT]
 > _whenever a script uses other scripts, it is important to place them into the same directory of their caller_
@@ -244,3 +245,10 @@ three input parameters can be specified:
 > Only the content of the first partition will be available within to the host file-system
 
 (I've written the script with devices having a single partition as, without external input, there is no way to know which partition needs to be used)
+
+## fladder
+
+the first input parameter is mandatory and it indicates the action. It can be either _add_ or _flush_
+
+> [!NOTE]
+> no limit is placed on the amount of kernel options
