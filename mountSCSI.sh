@@ -33,9 +33,9 @@ then
    exit 1
 fi
 
-# only the major number is matched against, so that partitions do not appear within the output;
+# the only major number that is matched against defines the SCSI disk. Any partition will be ignored by the last pipe filter;
 # I'm assuming that no two devices share the same serial number
-match=$(lsblk --raw --output 'NAME,MAJ:MIN,SERIAL' | tail --lines=+2 | sed -n '/^sd.*:0.*/p' | sed -n "/.*${2}.*/p")
+match=$(lsblk --raw --output 'NAME,MAJ:MIN,SERIAL' | tail --lines=+2 | sed -n '/^sd.*8:.*/p' | sed -n "/.*${2}.*/p")
 if [ -z "${match}" ]
 then
    impress 'ERR' "${2} does not correspond to a valid serial number"
